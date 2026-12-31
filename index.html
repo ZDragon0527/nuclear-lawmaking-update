@@ -451,7 +451,8 @@ code {
   color: var(--accent-text);
   text-decoration: none;
   font-weight: 560;
-  white-space: nowrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 .src-link:hover { text-decoration: underline; }
 
@@ -474,12 +475,12 @@ footer.portal-footer {
 footer.portal-footer a { color: inherit; }
 
 /* =========================================================
-   태블릿 이상 (>= 768px): 테이블 뷰 활성화
+   태블릿 이상 (>= 768px): 가로 스크롤 없는 고정 비율 테이블
    ========================================================= */
 @media (min-width: 768px) {
   main.lumi-root {
-    max-width: 960px;
-    padding: 32px 28px 72px;
+    max-width: min(1760px, 96vw);
+    padding: 28px 24px 72px;
     gap: 26px;
   }
   h1 { font-size: 27px; }
@@ -496,19 +497,28 @@ footer.portal-footer a { color: inherit; }
     background: var(--surface-bright);
     border: 1px solid var(--on-surface-low);
     border-radius: var(--r-l);
-    overflow-x: auto;
+    overflow: hidden;
     box-shadow: var(--shadow-sm);
   }
   table {
     border-collapse: collapse;
+    table-layout: fixed;
     width: 100%;
     font-size: 13.5px;
     line-height: 20px;
   }
+  col.col-month { width: 9%; }
+  col.col-bill { width: 18%; }
+  col.col-proposer { width: 14%; }
+  col.col-summary { width: 37%; }
+  col.col-status { width: 13%; }
+  col.col-source { width: 9%; }
+
   th, td {
     text-align: left;
-    padding: 13px 16px;
+    padding: 13px 14px;
     vertical-align: top;
+    overflow-wrap: anywhere;
   }
   th {
     font-size: 12.5px;
@@ -530,9 +540,13 @@ footer.portal-footer a { color: inherit; }
     margin-top: 2px;
   }
   .summary-text {
-    font-size: 13px;
-    line-height: 20px;
-    color: var(--on-surface-variant);
+    font-size: 13.5px;
+    line-height: 21px;
+    color: var(--on-surface);
+  }
+  .desktop-table-wrap .tag {
+    white-space: normal;
+    line-height: 17px;
   }
   footer.portal-footer {
     flex-direction: row;
@@ -542,12 +556,12 @@ footer.portal-footer a { color: inherit; }
 }
 
 /* =========================================================
-   데스크톱 와이드 (>= 1120px): 넓은 가로형 대시보드 레이아웃
+   데스크톱 와이드 (>= 1120px): 모니터 전체 폭 활용 대시보드
    ========================================================= */
 @media (min-width: 1120px) {
   main.lumi-root {
-    max-width: 1420px;
-    padding: 36px 40px 80px;
+    max-width: min(1760px, 96vw);
+    padding: 36px 32px 80px;
     gap: 28px;
   }
   header.portal-header {
@@ -574,10 +588,10 @@ footer.portal-footer a { color: inherit; }
     font-size: 28px;
     line-height: 34px;
   }
-  /* 데스크톱 2컬럼 상단: 좌측 최신 동향(1.25fr) + 우측 월별 아카이브(1fr) */
+  /* 데스크톱 2컬럼 상단: 좌측 최신 동향(1.15fr) + 우측 월별 아카이브(1fr) */
   .overview-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
     gap: 24px;
     align-items: start;
   }
@@ -596,9 +610,18 @@ footer.portal-footer a { color: inherit; }
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px 28px;
   }
-  /* 와이드 테이블 열 폭 최적화 */
-  table { font-size: 14px; line-height: 21px; }
-  .col-summary { width: 34%; }
+  /* 와이드 테이블: 핵심 내용 열을 40%로 극대화 */
+  table { font-size: 14px; line-height: 22px; }
+  col.col-month { width: 8%; }
+  col.col-bill { width: 17%; }
+  col.col-proposer { width: 13%; }
+  col.col-summary { width: 41%; }
+  col.col-status { width: 13%; }
+  col.col-source { width: 8%; }
+  .summary-text {
+    font-size: 14px;
+    line-height: 22px;
+  }
 }
 </style>
 </head>
@@ -687,12 +710,20 @@ footer.portal-footer a { color: inherit; }
     <!-- 데스크톱·태블릿 와이드 테이블 -->
     <div class="desktop-table-wrap">
       <table>
+        <colgroup>
+          <col class="col-month">
+          <col class="col-bill">
+          <col class="col-proposer">
+          <col class="col-summary">
+          <col class="col-status">
+          <col class="col-source">
+        </colgroup>
         <thead>
           <tr>
             <th>수록월 / 구분</th>
             <th>법안명 (의안번호)</th>
             <th>대표발의 · 분야</th>
-            <th class="col-summary">핵심 내용</th>
+            <th>핵심 내용</th>
             <th>최신 상태 (변동일)</th>
             <th>원문</th>
           </tr>
