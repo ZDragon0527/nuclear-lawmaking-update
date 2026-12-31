@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국회 원자력·원전 입법 동향 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-well: 18px; --r-l: 22px; --r-card: 30px; --r-pill: 9999px;
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --on-surface: #111111;
+  --on-surface-variant: rgba(0, 0, 0, 0.58);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #2563eb;
+  --accent-bg: #eef4ff;
+  --accent-text: #1957b8;
+  --positive: #008052;
+  --positive-bg: #eaf6ef;
+  --data-1: #111111;
+  --data-3: #3186ff;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #0f0f10;
+    --surface-bright: #1c1d20;
+    --surface-dim: #16171a;
+    --on-surface: #eceef1;
+    --on-surface-variant: rgba(255,255,255,0.64);
+    --on-surface-low: rgba(255,255,255,0.10);
+    --stroke: rgba(255,255,255,0.14);
+    --accent: #7cb3ff;
+    --accent-bg: #182334;
+    --accent-text: #9dd2ff;
+    --positive: #22c55e;
+    --positive-bg: #13261b;
+    --data-1: #e6e8ec;
+    --data-3: #5ea1ff;
+  }
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0f0f10;
+  --surface-bright: #1c1d20;
+  --surface-dim: #16171a;
+  --on-surface: #eceef1;
+  --on-surface-variant: rgba(255,255,255,0.64);
+  --on-surface-low: rgba(255,255,255,0.10);
+  --stroke: rgba(255,255,255,0.14);
+  --accent: #7cb3ff;
+  --accent-bg: #182334;
+  --accent-text: #9dd2ff;
+  --positive: #22c55e;
+  --positive-bg: #13261b;
+  --data-1: #e6e8ec;
+  --data-3: #5ea1ff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--on-surface);
+  font: 400 15.5px/24px var(--ff-sans);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%;
+  max-width: 920px;
+  margin-inline: auto;
+  padding: 36px var(--page-px) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+@media (min-width: 640px) {
+  main.lumi-root { --page-px: 28px; padding: 48px var(--page-px) 84px; }
+}
+
+header.portal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+h1 {
+  font-size: clamp(24px, 4vw, 31px);
+  line-height: 1.25;
+  font-weight: 420;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 450;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 560;
+  margin: 0;
+}
+.intro {
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--on-surface-variant);
+  margin: 0;
+}
+.sync-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+
+.icon-btn {
+  flex-shrink: 0;
+  border: 1px solid var(--stroke);
+  background: var(--surface-bright);
+  color: var(--on-surface);
+  border-radius: var(--r-pill);
+  padding: 7px 13px;
+  font: 500 13px/1 var(--ff-sans);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover { background: var(--surface-dim); }
+
+nav.portal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+nav.portal-nav a {
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 18px;
+  font-weight: 540;
+  padding: 7px 15px;
+  border-radius: var(--r-pill);
+  background: var(--surface-bright);
+  border: 1px solid var(--stroke);
+  color: var(--on-surface);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+nav.portal-nav a:hover { background: var(--surface-dim); }
+nav.portal-nav a.active {
+  background: var(--on-surface);
+  color: var(--surface-bright);
+  border-color: var(--on-surface);
+}
+
+/* KPI Strip */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 640px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact {
+  background: var(--surface-bright);
+  border: 1px solid var(--on-surface-low);
+  border-radius: var(--r-l);
+  padding: 15px 18px;
+  box-shadow: var(--shadow-sm);
+}
+.fact b {
+  display: block;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 420;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2px;
+}
+.fact span {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--on-surface-variant);
+}
+
+/* Cards */
+.lumi-card {
+  background: var(--surface-bright);
+  border: 1px solid var(--on-surface-low);
+  border-radius: var(--r-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 520px) {
+  .lumi-card { border-radius: 22px; padding: 18px 16px; }
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  line-height: 17px;
+  font-weight: 560;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--surface-dim);
+  color: var(--on-surface);
+  width: fit-content;
+  white-space: nowrap;
+}
+.tag--info { background: var(--accent-bg); color: var(--accent-text); }
+.tag--pos { background: var(--positive-bg); color: var(--positive); }
+
+.callout {
+  background: var(--accent-bg);
+  border-radius: var(--r-well);
+  padding: 15px 18px;
+  font-size: 14px;
+  line-height: 21px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.callout-title { font-weight: 600; color: var(--accent-text); }
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 560;
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+.btn--primary {
+  background: var(--on-surface);
+  color: var(--surface-bright);
+}
+.btn--primary:hover { opacity: 0.88; }
+.btn--secondary {
+  background: var(--surface-dim);
+  color: var(--on-surface);
+  border-color: var(--stroke);
+}
+.btn--secondary:hover { background: var(--on-surface-low); }
+
+/* Archive List */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.section-head h2 { margin: 0; }
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.archive-item {
+  background: var(--surface-bright);
+  border: 1px solid var(--on-surface-low);
+  border-radius: var(--r-l);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.15s ease;
+}
+.archive-item:hover { border-color: var(--stroke); }
+.archive-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.archive-item-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.archive-item-title a {
+  color: inherit;
+  text-decoration: none;
+}
+.archive-item-title a:hover { text-decoration: underline; }
+.archive-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mini-chip {
+  font-size: 12.5px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--surface-dim);
+  color: var(--on-surface-variant);
+}
+.mini-chip strong { color: var(--on-surface); font-weight: 560; }
+.meta { font-size: 13px; line-height: 19px; color: var(--on-surface-variant); margin: 0; }
+code {
+  font-family: var(--ff-mono);
+  font-size: 12px;
+  background: var(--surface-dim);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Bars */
+.bars { display: flex; flex-direction: column; gap: 11px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; line-height: 20px; }
+.bar-track { width: 100%; height: 8px; border-radius: var(--r-pill); background: var(--surface-dim); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: var(--r-pill); background: var(--data-1); }
+.bar-fill--accent { background: var(--data-3); }
+
+/* Filters & Table */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (max-width: 720px) {
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+  .filter-bar input[type="search"] { grid-column: 1 / -1; }
+}
+.filter-bar input,
+.filter-bar select {
+  font: 400 13.5px/20px var(--ff-sans);
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--stroke);
+  background: var(--surface-bright);
+  color: var(--on-surface);
+  min-width: 0;
+}
+.filter-bar input:focus,
+.filter-bar select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.table-wrap {
+  background: var(--surface-bright);
+  border: 1px solid var(--on-surface-low);
+  border-radius: var(--r-l);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13.5px;
+  line-height: 20px;
+  min-width: 680px;
+}
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  vertical-align: top;
+}
+th {
+  font-size: 12.5px;
+  font-weight: 560;
+  color: var(--on-surface-variant);
+  border-bottom: 1px solid var(--stroke);
+  white-space: nowrap;
+  background: var(--surface-dim);
+}
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+tbody tr:hover td { background: var(--surface-dim); }
+.bill-name { font-weight: 560; }
+.sub {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--on-surface-variant);
+  margin-top: 2px;
+}
+.summary-text {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--on-surface-variant);
+  max-width: 340px;
+}
+.src-link {
+  color: var(--accent-text);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.src-link:hover { text-decoration: underline; }
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--on-surface-variant);
+  font-size: 14px;
+}
+
+footer.portal-footer {
+  border-top: 1px solid var(--on-surface-low);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--on-surface-variant);
+}
+footer.portal-footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header class="portal-header">
+    <div class="header-top">
+      <div>
+        <h1>국회 원자력·원전 입법 동향 아카이브</h1>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="테마 전환">
+        <span id="themeIcon">◐</span><span id="themeLabel">테마</span>
+      </button>
+    </div>
+    <p class="intro">제22대 국회 원자력·원전 관련 신규 발의와 심사 상태 변동을 매월 자동 수집·아카이빙하는 상설 포털입니다.</p>
+    <div class="sync-meta" id="syncMeta">
+      <span>데이터 불러오는 중...</span>
+    </div>
+  </header>
+
+  <nav class="portal-nav" aria-label="섹션 이동">
+    <a class="active" href="#latest">최신 동향</a>
+    <a href="#archive">리포트 아카이브</a>
+    <a href="#tracking">누적 입법 추적 DB</a>
+  </nav>
+
+  <section aria-label="핵심 지표">
+    <div class="facts" id="kpiStrip">
+      <div class="fact"><b>-</b><span>로딩 중</span></div>
+      <div class="fact"><b>-</b><span>로딩 중</span></div>
+      <div class="fact"><b>-</b><span>로딩 중</span></div>
+      <div class="fact"><b>-</b><span>로딩 중</span></div>
+    </div>
+  </section>
+
+  <section id="latest">
+    <div class="section-head">
+      <h2>최신 동향 리포트</h2>
+      <span class="tag tag--info" id="latestBadge">최신호</span>
+    </div>
+    <div class="lumi-card" id="latestCard">
+      <div class="empty-state">최신 리포트를 불러오는 중입니다...</div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="section-head">
+      <h2>월별·회차별 리포트 아카이브</h2>
+      <div class="btn-row">
+        <input id="archiveSearch" type="search" placeholder="리포트 제목·기간 검색" style="font:400 13px/18px var(--ff-sans);padding:7px 12px;border-radius:9999px;border:1px solid var(--stroke);background:var(--surface-bright);color:var(--on-surface);">
+        <a id="driveFolderLink" class="btn btn--secondary" href="#" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:13px;">Drive 폴더 ↗</a>
+      </div>
+    </div>
+    <div class="archive-list" id="archiveList">
+      <div class="empty-state">아카이브 목록을 불러오는 중입니다...</div>
+    </div>
+  </section>
+
+  <section id="tracking">
+    <div class="section-head">
+      <h2>누적 입법 추적 DB <span id="billCountBadge" class="tag" style="margin-left:6px;vertical-align:middle;">0건</span></h2>
+      <a id="sheetLink" class="btn btn--secondary" href="#" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:13px;">Google Sheets 원본 ↗</a>
+    </div>
+
+    <div class="lumi-card" style="margin-bottom: 14px;" id="topicChartCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <span class="tag tag--info">분야별 누적 분포</span>
+        <span class="meta" id="chartCaption">입법 추적 DB 기준 자동 집계</span>
+      </div>
+      <div class="bars" id="topicBars"></div>
+    </div>
+
+    <div class="filter-bar">
+      <input id="billSearch" type="search" placeholder="법안명, 의안번호, 대표발의, 핵심 내용 검색...">
+      <select id="monthFilter"><option value="">전체 수록월</option></select>
+      <select id="topicFilter"><option value="">전체 분야</option></select>
+      <select id="statusFilter"><option value="">전체 상태</option></select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>수록월 / 구분</th>
+            <th>법안명 (의안번호)</th>
+            <th>대표발의 · 분야</th>
+            <th>핵심 내용</th>
+            <th>최신 상태 (변동일)</th>
+            <th>원문</th>
+          </tr>
+        </thead>
+        <tbody id="billsTbody">
+          <tr><td colspan="6" class="empty-state">법안 데이터를 불러오는 중입니다...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="portal-footer">
+    <span>매월 28일 자동 동기화 · GitHub Pages 상설 아카이브</span>
+    <span><a href="https://github.com/ZDragon0527/nuclear-lawmaking-update" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></span>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  // 테마 관리
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem("npp-theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    root.setAttribute("data-theme", savedTheme);
+  }
+  function updateThemeBtn() {
+    const isDark =
+      root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+    document.getElementById("themeLabel").textContent = isDark ? "라이트" : "다크";
+  }
+  updateThemeBtn();
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const isDark =
+      root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    const next = isDark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    localStorage.setItem("npp-theme", next);
+    updateThemeBtn();
+  });
+
+  // 내비게이션 활성 상태
+  const navLinks = Array.from(document.querySelectorAll("nav.portal-nav a"));
+  navLinks.forEach((a) => {
+    a.addEventListener("click", () => {
+      navLinks.forEach((el) => el.classList.remove("active"));
+      a.classList.add("active");
+    });
+  });
+
+  const esc = (s) =>
+    String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  let allReports = [];
+  let allBills = [];
+
+  function renderLatest(manifest) {
+    const latest = manifest.reports[0];
+    document.getElementById("driveFolderLink").href = manifest.driveFolderUrl || "#";
+    document.getElementById("sheetLink").href = manifest.sheetUrl || "#";
+    document.getElementById("syncMeta").innerHTML = `
+      <span>최신 리포트: <strong>${esc(latest ? latest.period : "-")}</strong></span>
+      <span>누적 리포트: <strong>${manifest.reportCount}건</strong></span>
+      <span>누적 추적 법안: <strong>${manifest.billCount}건</strong></span>
+      <span>최종 동기화: ${esc(manifest.updatedAt)}</span>
+    `;
+
+    // KPI Strip: 최신 리포트 facts 우선, 없으면 기본 통계
+    const kpiStrip = document.getElementById("kpiStrip");
+    if (latest && latest.facts && latest.facts.length > 0) {
+      kpiStrip.innerHTML = latest.facts
+        .map((f) => `<div class="fact"><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`)
+        .join("");
+    } else {
+      kpiStrip.innerHTML = `
+        <div class="fact"><b>${manifest.reportCount}건</b><span>누적 리포트</span></div>
+        <div class="fact"><b>${manifest.billCount}건</b><span>누적 추적 법안</span></div>
+      `;
+    }
+
+    const latestCard = document.getElementById("latestCard");
+    if (!latest) {
+      latestCard.innerHTML = `<div class="empty-state">등록된 리포트가 아직 없습니다.</div>`;
+      return;
+    }
+
+    document.getElementById("latestBadge").textContent = `최신호 · ${latest.period}`;
+    const viewerUrl = `viewer.html?file=${encodeURIComponent(latest.filename)}`;
+    const calloutHtml = latest.callout
+      ? `<div class="callout">
+           ${latest.callout.title ? `<span class="callout-title">${esc(latest.callout.title)}</span>` : ""}
+           <span>${esc(latest.callout.body)}</span>
+         </div>`
+      : "";
+
+    latestCard.innerHTML = `
+      <div>
+        <h3 style="font-size:19px;line-height:27px;margin-bottom:6px;">${esc(latest.title)}</h3>
+        <p class="intro">${esc(latest.intro)}</p>
+      </div>
+      ${calloutHtml}
+      <div class="btn-row">
+        <a class="btn btn--primary" href="${viewerUrl}">리포트 전문 보기</a>
+        <a class="btn btn--secondary" href="${esc(latest.path)}" target="_blank" rel="noopener noreferrer">원본 HTML 새 탭 ↗</a>
+      </div>
+    `;
+  }
+
+  function renderArchive(query = "") {
+    const list = document.getElementById("archiveList");
+    const q = query.trim().toLowerCase();
+    const filtered = q
+      ? allReports.filter((r) =>
+          `${r.period} ${r.title} ${r.intro} ${r.filename}`.toLowerCase().includes(q)
+        )
+      : allReports;
+
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">검색 조건에 맞는 리포트가 없습니다.</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered
+      .map((r, idx) => {
+        const isLatest = r.id === allReports[0]?.id;
+        const viewerUrl = `viewer.html?file=${encodeURIComponent(r.filename)}`;
+        const chips = (r.facts || [])
+          .map((f) => `<span class="mini-chip">${esc(f.label)} <strong>${esc(f.value)}</strong></span>`)
+          .join("");
+        return `
+          <article class="archive-item">
+            <div class="archive-item-head">
+              <div class="archive-item-title">
+                <span class="tag ${isLatest ? "tag--info" : ""}">${isLatest ? "최신호" : esc(r.period)}</span>
+                <h3><a href="${viewerUrl}">${esc(r.title)}</a></h3>
+              </div>
+              <div class="btn-row">
+                <a class="btn btn--primary" style="padding:6px 13px;font-size:12.5px;" href="${viewerUrl}">전문 보기</a>
+                <a class="btn btn--secondary" style="padding:6px 12px;font-size:12.5px;" href="${esc(r.path)}" target="_blank" rel="noopener noreferrer">원본 ↗</a>
+              </div>
+            </div>
+            ${r.intro ? `<p class="meta">${esc(r.intro)}</p>` : ""}
+            ${chips ? `<div class="archive-facts">${chips}</div>` : ""}
+            <p class="meta">파일: <code>${esc(r.filename)}</code> · 기준: ${esc(r.period)}</p>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderTopicBars(bills) {
+    const counts = new Map();
+    bills.forEach((b) => {
+      const key = b.topic || "기타";
+      counts.set(key, (counts.get(key) || 0) + 1);
+    });
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    const max = sorted[0]?.[1] || 1;
+    const total = bills.length || 1;
+
+    document.getElementById("topicBars").innerHTML = sorted
+      .map(([topic, cnt], i) => {
+        const pct = Math.round((cnt / total) * 100);
+        const width = Math.max(4, (cnt / max) * 100).toFixed(1);
+        return `
+          <div class="bar-item">
+            <div class="bar-head">
+              <span>${esc(topic)}</span>
+              <span><strong>${cnt}건</strong> (${pct}%)</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${i === 0 ? "bar-fill--accent" : ""}" style="width:${width}%;"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  function populateBillFilters(bills) {
+    const addOptions = (selectId, values) => {
+      const sel = document.getElementById(selectId);
+      const unique = Array.from(new Set(values.filter(Boolean))).sort().reverse();
+      unique.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
+      });
+    };
+    addOptions("monthFilter", bills.map((b) => b.month));
+    addOptions("topicFilter", bills.map((b) => b.topic));
+    addOptions("statusFilter", bills.map((b) => b.latestStatus));
+  }
+
+  function statusTagClass(status) {
+    if (!status) return "tag";
+    if (status.includes("통과") || status.includes("가결") || status.includes("공포")) return "tag tag--pos";
+    if (status.includes("회부") || status.includes("심사")) return "tag tag--info";
+    return "tag";
+  }
+
+  function renderBillsTable() {
+    const q = document.getElementById("billSearch").value.trim().toLowerCase();
+    const month = document.getElementById("monthFilter").value;
+    const topic = document.getElementById("topicFilter").value;
+    const status = document.getElementById("statusFilter").value;
+
+    const filtered = allBills.filter((b) => {
+      if (month && b.month !== month) return false;
+      if (topic && b.topic !== topic) return false;
+      if (status && b.latestStatus !== status) return false;
+      if (q) {
+        const hay = `${b.billName} ${b.billNo} ${b.proposer} ${b.topic} ${b.summary} ${b.latestStatus}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById("billCountBadge").textContent =
+      filtered.length === allBills.length
+        ? `${allBills.length}건`
+        : `${filtered.length} / ${allBills.length}건`;
+
+    const tbody = document.getElementById("billsTbody");
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-state">조건에 해당하는 법안이 없습니다.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered
+      .map((b) => {
+        const srcHtml = b.sourceUrl
+          ? `<a class="src-link" href="${esc(b.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(b.sourceLabel || "원문")} ↗</a>`
+          : `<span class="meta">${esc(b.sourceLabel || "-")}</span>`;
+        return `
+          <tr>
+            <td style="white-space:nowrap;">
+              <strong>${esc(b.month)}</strong>
+              <span class="sub">${esc(b.type)}</span>
+            </td>
+            <td>
+              <span class="bill-name">${esc(b.billName)}</span>
+              <span class="sub">${esc(b.billNo)} · ${esc(b.proposedDate)}</span>
+            </td>
+            <td>
+              ${esc(b.proposer)}
+              <span class="sub">${esc(b.topic)}</span>
+            </td>
+            <td><div class="summary-text">${esc(b.summary)}</div></td>
+            <td>
+              <span class="${statusTagClass(b.latestStatus)}">${esc(b.latestStatus)}</span>
+              <span class="sub">${esc(b.statusUpdated)}</span>
+            </td>
+            <td>${srcHtml}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  async function init() {
+    try {
+      const [mRes, bRes] = await Promise.all([
+        fetch("data/manifest.json", { cache: "no-cache" }),
+        fetch("data/bills.json", { cache: "no-cache" }),
+      ]);
+      const manifest = await mRes.json();
+      const billsData = await bRes.json();
+
+      allReports = manifest.reports || [];
+      allBills = billsData.bills || [];
+
+      renderLatest(manifest);
+      renderArchive();
+      renderTopicBars(allBills);
+      populateBillFilters(allBills);
+      renderBillsTable();
+
+      document.getElementById("archiveSearch").addEventListener("input", (e) => renderArchive(e.target.value));
+      ["billSearch", "monthFilter", "topicFilter", "statusFilter"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", renderBillsTable);
+        document.getElementById(id).addEventListener("change", renderBillsTable);
+      });
+    } catch (err) {
+      document.getElementById("latestCard").innerHTML =
+        `<div class="empty-state">데이터를 불러오는 중 오류가 발생했습니다. (${esc(err.message)})</div>`;
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

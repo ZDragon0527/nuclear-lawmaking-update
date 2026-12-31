@@ -1,0 +1,79 @@
+{
+  "updatedAt": "2026-12-31 22:37 KST",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/16_O1HW2SFq_W0ymHpY0IU3cWamcpGhpy",
+  "sheetUrl": "https://docs.google.com/spreadsheets/d/1hWPL-TxhPbnVvQVHuGC9KjJ2BE0W6J1RvDB4JuByQQY/edit",
+  "reportCount": 2,
+  "billCount": 13,
+  "reports": [
+    {
+      "id": "nuclear-bills-2026-12-31",
+      "filename": "nuclear-bills-2026-12-31.html",
+      "path": "reports/nuclear-bills-2026-12-31.html",
+      "driveId": "1glxPsCke98ZcIWXMKjp7bprv59OogmGz",
+      "driveUrl": "https://drive.google.com/file/d/1glxPsCke98ZcIWXMKjp7bprv59OogmGz/view",
+      "modifiedTime": "2026-12-31T09:26:33.827Z",
+      "size": 17118,
+      "period": "2026-12-31",
+      "sortKey": "2026-12-31T23:59:59Z",
+      "title": "국회 원자력·원전 입법 동향 (2026년 12월 말일 결산)",
+      "intro": "12월 18일 1차 스냅샷 이후(12.19~12.31) 추가 신규 발의 여부와 기존 추적 13건의 소관위원회 회부 상태 변동을 교차 검증한 말일 결산본입니다. 기준일: 2026년 12월 31일.",
+      "facts": [
+        {
+          "value": "0건",
+          "label": "12.19~31 추가 발의"
+        },
+        {
+          "value": "10건",
+          "label": "소관위 회부 확인"
+        },
+        {
+          "value": "12건",
+          "label": "누적 신규 발의(2026-12)"
+        },
+        {
+          "value": "1건",
+          "label": "본회의 통과(SMR 대안)"
+        }
+      ],
+      "callout": {
+        "title": "신규 발의 없음 · 기존 10건 소관위원회 회부 확정",
+        "body": "2026년 12월 19일~31일 사이 국회 의안정보시스템·언론 보도에서 원자력·원전 관련 추가 신규 발의 법안은 확인되지 않았습니다. 대신 기존에 접수·미확정 상태였던 10건의 소관 상임위원회 회부가 확인되어 DB에 반영했습니다."
+      }
+    },
+    {
+      "id": "nuclear-bills-2026-12",
+      "filename": "nuclear-bills-2026-12.html",
+      "path": "reports/nuclear-bills-2026-12.html",
+      "driveId": "18YtOGDXOOHDzeI_n3wcRXezRZujXiJfP",
+      "driveUrl": "https://drive.google.com/file/d/18YtOGDXOOHDzeI_n3wcRXezRZujXiJfP/view",
+      "modifiedTime": "2026-12-18T04:14:34.662Z",
+      "size": 25728,
+      "period": "2026-12",
+      "sortKey": "2026-12-18T04:14:34.662Z",
+      "title": "국회 원자력·원전 입법 동향 (2026.11.18~12.18)",
+      "intro": "제22대 국회 의안정보시스템·보도자료·언론 보도로 교차 확인한 최근 한 달간 신규 발의 법안 12건과 주요 쟁점 정리입니다. 기준일: 2026년 12월 18일.",
+      "facts": [
+        {
+          "value": "12건",
+          "label": "기간 내 신규 발의"
+        },
+        {
+          "value": "5인",
+          "label": "대표발의 의원(민주 4·국힘 1)"
+        },
+        {
+          "value": "10건",
+          "label": "연계 패키지 입법 비중"
+        },
+        {
+          "value": "1건",
+          "label": "본회의 통과(기존 발의 대안)"
+        }
+      ],
+      "callout": {
+        "title": "SMR 국가전략기술 세제지원 본회의 통과 (2026년 12월)",
+        "body": "안철수 의원(국민의힘)이 2025년 7월 대표발의한 조세특례제한법 개정안의 SMR 국가전략기술 포함 내용이 재정경제기획위원회 대안에 반영돼 본회의를 통과했습니다(12월 7일 보도). 기간 내 신규 발의 집계에서는 분리 표기했습니다."
+      }
+    }
+  ]
+}

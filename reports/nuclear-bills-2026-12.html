@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>국회 원자력·원전 입법 동향 (2026.11.18~12.18)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght,ROND,wdth@1..1000,0..100,25..151&family=Google+Sans+Code:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light dark;
+  --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
+  --ff-mono: "Google Sans Code", "Google Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
+  --r-sm: 12px; --r-sub: 16px; --r-well: 20px; --r-l: 24px; --r-card: 40px; --r-pill: 9999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --surface: #faf9f9;
+  --surface-bright: #ffffff;
+  --surface-dim: #f2f0f0;
+  --surface-high: #e6e6e6;
+  --on-surface: #000000;
+  --on-surface-variant: rgba(0, 0, 0, 0.58);
+  --on-surface-low: rgba(0, 0, 0, 0.08);
+  --stroke: rgba(0, 0, 0, 0.12);
+  --accent: #3186ff;     --accent-bg: #f0f5fa;
+  --positive: #008052;   --positive-bg: #eef6f0;
+  --warning: #7a5200;    --warning-bg: #f8f5ec;
+  --error: #c52824;      --error-bg: #faf1f1;
+  --data-1: #000000; --data-2: #6a64fd; --data-3: #3186ff; --data-4: #00bba4; --data-5: #9ce337;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.62); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+} }
+[data-theme="dark"] {
+  color-scheme: dark; --surface: #0f0f0f; --surface-bright: #1f1f1f; --surface-dim: #171717; --surface-high: #2a2a2a;
+  --on-surface: #e6e6e6; --on-surface-variant: rgba(255,255,255,0.62); --on-surface-low: rgba(255,255,255,0.12); --stroke: rgba(255,255,255,0.14);
+  --accent: #9dd2ff; --accent-bg: #18202c; --positive: #0ebc5f; --positive-bg: #15241c; --warning: #d9b566; --warning-bg: #221f18; --error: #ff6b66; --error-bg: #29191a;
+  --data-1: #e0e0e0; --data-2: #8b87ff; --data-3: #5ea1ff; --data-4: #2dd4bf; --data-5: #b2f058;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { max-width: 100%; overflow-x: clip; }
+figure { margin: 0; }
+body {
+  margin: 0; background: var(--surface); color: var(--on-surface);
+  font: 400 17px/25px var(--ff-sans); -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+main.lumi-root {
+  --page-px: 16px;
+  width: 100%; max-width: 680px; margin-inline: auto; padding: 64px var(--page-px) 48px;
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-2xl);
+  container-type: inline-size; container-name: lumi;
+}
+@media (min-width: 560px) {
+  main.lumi-root { --page-px: 24px; padding: 72px var(--page-px) 56px; }
+}
+main.lumi-root > section { width: 100%; }
+main.lumi-root > :not(.pan-container), .lumi-card > *, .item > * { min-width: 0; max-width: 100%; }
+h1 { font-size: 28px; line-height: 36px; font-weight: 350; font-variation-settings: "wght" 350, "ROND" 20; margin: 0 0 8px; text-wrap: balance; }
+.intro { font-size: 16px; line-height: 24px; color: var(--on-surface-variant); margin: 0; }
+h2 { font-size: 22px; line-height: 28px; font-weight: 380; font-variation-settings: "wght" 380, "ROND" 20; margin: 0 0 12px; text-wrap: balance; }
+h3 { font-size: 16px; line-height: 22px; font-weight: 540; margin: 0 0 6px; }
+p, ul, ol { margin: 0 0 12px; }
+p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+li { margin: 0 0 6px; }
+strong, b, .emph { font-weight: 540; font-variation-settings: "wght" 540; }
+.tnum { font-variant-numeric: tabular-nums; }
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.08em;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.23em;
+}
+summary:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lumi-card {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-card); padding: var(--sp-2xl);
+  display: flex; flex-direction: column; gap: var(--sp-xl);
+}
+@container lumi (max-width: 420px) {
+  .lumi-card { border-radius: 28px; padding: 20px 16px; gap: 16px; }
+}
+.facts { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@container lumi (max-width: 520px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.fact { background: var(--surface-bright); border-radius: var(--r-l); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.fact b { display: block; font-size: 24px; line-height: 30px; font-weight: 340; font-variation-settings: "wght" 340, "ROND" 100; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+@container lumi (max-width: 420px) {
+  .fact { border-radius: 18px; padding: 12px 14px; }
+  .fact b { font-size: 20px; line-height: 26px; }
+}
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-item { display: flex; flex-direction: column; gap: 5px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; line-height: 20px; }
+.bar-fill { height: 8px; border-radius: var(--r-pill); background: var(--data-1); }
+.bar-fill--accent { background: var(--data-3); }
+.pan-container {
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  margin-inline-start: 0; margin-inline-end: calc(-1 * var(--page-px));
+  width: calc(100% + var(--page-px)); max-width: calc(100% + var(--page-px));
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 20px; min-width: 580px; }
+th, td { text-align: left; padding: 11px 12px; vertical-align: top; }
+th:first-child, td:first-child { padding-inline-start: 0; }
+th:last-child, td:last-child { padding-inline-end: var(--page-px); }
+th { font-size: 13px; font-weight: 540; color: var(--on-surface-variant); border-bottom: 1px solid var(--stroke); white-space: nowrap; }
+td { border-top: 1px solid var(--on-surface-low); }
+tbody tr:first-child td { border-top: 0; }
+td.date { white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 13px; color: var(--on-surface-variant); }
+td.bill-name { font-weight: 540; min-width: 155px; }
+.bill-no { display: block; font-size: 13px; font-weight: 400; color: var(--on-surface-variant); font-variant-numeric: tabular-nums; }
+.party { display: block; font-size: 13px; color: var(--on-surface-variant); }
+.status { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--on-surface-variant); }
+@container lumi (max-width: 460px) {
+  th:first-child, td:first-child { position: sticky; inset-inline-start: 0; background: var(--surface); }
+}
+.dual { width: 100%; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@container lumi (max-width: 480px) { .dual { grid-template-columns: 1fr; } }
+.dual > div { background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 21px; }
+.dual > div > .tag:first-child { margin-inline-start: -10px; margin-bottom: 8px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; width: fit-content;
+  font-size: 13px; line-height: 17px; font-weight: 540;
+  padding: 2px 10px; border-radius: var(--r-pill); background: var(--surface-dim); color: var(--on-surface);
+}
+.tag--info { background: var(--accent-bg); color: #1957b8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag--info { color: var(--accent); } }
+[data-theme="dark"] .tag--info { color: var(--accent); }
+.callout {
+  width: 100%; margin: 0;
+  background: var(--accent-bg); border-radius: var(--r-well); padding: 14px 16px;
+  font-size: 14px; line-height: 21px; display: flex; flex-direction: column; gap: 4px;
+}
+.callout-title { font-size: 14px; line-height: 20px; font-weight: 540; color: var(--on-surface); }
+.item-stack { width: 100%; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.item {
+  width: 100%; margin: 0;
+  background: var(--surface-bright); border-radius: var(--r-l); padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 21px;
+}
+.item-title { font-size: 16px; line-height: 22px; font-weight: 540; }
+.meta { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); }
+details.lumi-fold { border-top: 1px solid var(--on-surface-low); }
+details.lumi-fold:first-child { border-top: 0; }
+details.lumi-fold > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; min-height: 44px; padding: 8px 0; font-size: 15px; font-weight: 540;
+}
+details.lumi-fold > summary::-webkit-details-marker { display: none; }
+details.lumi-fold .chev { color: var(--on-surface-variant); transition: transform 150ms var(--ease); flex-shrink: 0; font-size: 13px; }
+details.lumi-fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-body { padding: 0 0 12px; font-size: 14px; line-height: 21px; color: var(--on-surface); }
+.fold-body ul { padding-left: 18px; margin: 6px 0 0; }
+figcaption { font-size: 13px; line-height: 18px; color: var(--on-surface-variant); margin-top: 4px; }
+.sources { padding-left: 20px; font-size: 13px; line-height: 19px; color: var(--on-surface-variant); }
+.sources li { margin-bottom: 5px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main class="lumi-root">
+
+  <header>
+    <h1>국회 원자력·원전 입법 동향 (2026.11.18~12.18)</h1>
+    <p class="intro">제22대 국회 의안정보시스템·보도자료·언론 보도로 교차 확인한 최근 한 달간 신규 발의 법안 12건과 주요 쟁점 정리입니다. 기준일: 2026년 12월 18일.</p>
+  </header>
+
+  <section aria-label="핵심 수치">
+    <div class="facts">
+      <div class="fact"><b>12건</b><span>기간 내 신규 발의</span></div>
+      <div class="fact"><b>5인</b><span>대표발의 의원(민주 4·국힘 1)</span></div>
+      <div class="fact"><b>10건</b><span>연계 패키지 입법 비중</span></div>
+      <div class="fact"><b>1건</b><span>본회의 통과(기존 발의 대안)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>주제별 발의 분포</h2>
+    <figure class="lumi-card">
+      <div class="bars">
+        <div class="bar-item">
+          <div class="bar-head"><span>원안위 독립·안전규제·정보공개 (이주희)</span><span class="tnum emph">6건 (50%)</span></div>
+          <div class="bar-fill" style="width: 100%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>방폐물·원전 지역자원시설세 (황정아·임미애)</span><span class="tnum emph">4건 (33%)</span></div>
+          <div class="bar-fill bar-fill--accent" style="width: 66.7%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>원전 계속운전 기간 산정 (김위상)</span><span class="tnum emph">1건 (8%)</span></div>
+          <div class="bar-fill" style="width: 16.7%;"></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span>행정체제 개편 후속 정비 (한준호)</span><span class="tnum emph">1건 (8%)</span></div>
+          <div class="bar-fill" style="width: 16.7%;"></div>
+        </div>
+      </div>
+      <figcaption>2026년 11월 18일~12월 18일 신규 발의 확인 12건 기준. 반올림으로 합계가 99%일 수 있습니다.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>신규 발의 법안 목록 (12건)</h2>
+    <div class="pan-container">
+      <table>
+        <thead>
+          <tr>
+            <th>발의일</th>
+            <th>법안명 (의안번호)</th>
+            <th>대표발의 (정당)</th>
+            <th>핵심 내용 및 심사 상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="date">12.16</td>
+            <td class="bill-name">지방세법 일부개정법률안<span class="bill-no">제2224024호</span></td>
+            <td>황정아<span class="party">더불어민주당</span></td>
+            <td>원자력이용시설 임시저장 방폐물에 지역자원시설세 부과(경수로 다발당 540만 원, 중수로 22만 원, 기타 200ℓ 드럼당 40만 원). 동일 부지 발전분 과세 사업자는 제외.<span class="status">접수(소관위 미확정) · 연계 3법</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.16</td>
+            <td class="bill-name">지방재정법 일부개정법률안<span class="bill-no">제2224023호</span></td>
+            <td>황정아<span class="party">더불어민주당</span></td>
+            <td>방폐물 지역자원시설세를 시·군 조정교부금 재원에서 제외하고 시설 소재 시·군·구(유성구 등 자치구 포함)에 세수 65% 배분.<span class="status">접수(소관위 미확정) · 연계 3법</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.16</td>
+            <td class="bill-name">지방세기본법 일부개정법률안<span class="bill-no">제2224025호</span></td>
+            <td>황정아<span class="party">더불어민주당</span></td>
+            <td>방폐물 지역자원시설세 납세의무 성립시기를 '방폐물을 저장하는 때'로 명시(2027.1.1 시행 이후 저장분 적용).<span class="status">접수(소관위 미확정) · 연계 3법</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.16</td>
+            <td class="bill-name">지방세법 일부개정법률안<span class="bill-no">제2224013호</span></td>
+            <td>임미애<span class="party">더불어민주당</span></td>
+            <td>원자력발전 지역자원시설세 사용 목적(제141조)에 지역주민 직접 지급 추가. 2025년 발의 지방재정법(제2212714호)과 연계.<span class="status">접수(소관위 미확정)</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.11</td>
+            <td class="bill-name">원자력안전법 일부개정법률안<span class="bill-no">제2223899호</span></td>
+            <td>이주희 등 13인<span class="party">더불어민주당</span></td>
+            <td>5년 주기 규제 전문인력 양성계획, 원자력안전기금 신설, SMR 안전규제 절 신설, 계속운전 변경허가·평가 기준 법률 명시, 소량 RI 신고제의 등록제 전환.<span class="status">접수·계류 · 연계 3법</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.11</td>
+            <td class="bill-name">원자력 진흥법 일부개정법률안<span class="bill-no">제2223901호</span></td>
+            <td>이주희 등 14인<span class="party">더불어민주당</span></td>
+            <td>원자력기금에서 원자력안전규제계정을 분리해 연구개발 재원으로 일원화(제2223898·2223899호 의결 전제).<span class="status">과방위 회부·계류 · 연계 3법</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.11</td>
+            <td class="bill-name">국가재정법 일부개정법률안<span class="bill-no">제2223898호</span></td>
+            <td>이주희 등 14인<span class="party">더불어민주당</span></td>
+            <td>별표 2 제72호로 원자력안전기금을 신설해 진흥·규제 재정 분리(제2223899·2223901호 의결 전제).<span class="status">접수·계류 · 연계 3법</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.10</td>
+            <td class="bill-name">원자력안전 정보공개 및 소통에 관한 법률 일부개정법률안<span class="bill-no">제2223879호</span></td>
+            <td>이주희 등 15인<span class="party">민주·조국혁신</span></td>
+            <td>안전정보 비공개 시 원안위 정보공개심의위 심의 의무화, 중요 정책 수립 시 공청회 개최 의무화.<span class="status">접수·계류</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.10</td>
+            <td class="bill-name">원자력안전위원회 설치 및 운영법 일부개정법률안<span class="bill-no">제2223854호</span></td>
+            <td>이주희 등 14인<span class="party">더불어민주당</span></td>
+            <td>원안위 소속을 대통령 소속으로 변경하고 위원장 임명 시 국회 인사청문을 거치도록 조정.<span class="status">과방위 회부(12.11)·계류</span></td>
+          </tr>
+          <tr>
+            <td class="date">12.10</td>
+            <td class="bill-name">국회법 일부개정법률안<span class="bill-no">제2223853호</span></td>
+            <td>이주희 등 13인<span class="party">더불어민주당</span></td>
+            <td>대통령이 임명하는 원안위 위원장을 인사청문 대상(제65조의2제2항제1호)에 추가(제2223854호 의결 전제).<span class="status">접수·계류</span></td>
+          </tr>
+          <tr>
+            <td class="date">11.24</td>
+            <td class="bill-name">원자력시설 방호·방사능 방재법 등 2개 법률 개정안<span class="bill-no">제2223197호</span></td>
+            <td>한준호 등 18인<span class="party">더불어민주당</span></td>
+            <td>2026.7.1 시행 「전남광주통합특별시 특별법」에 맞춰 지자체 범위에 '통합특별시·통합특별시장' 명시.<span class="status">접수·계류</span></td>
+          </tr>
+          <tr>
+            <td class="date">11.19</td>
+            <td class="bill-name">원자력안전법 일부개정법률안<span class="bill-no">제2223011호</span></td>
+            <td>김위상 등 12인<span class="party">국민의힘</span></td>
+            <td>계속운전기간을 법률에 10년으로 명시하고, 수명 만료 후 정지 원자로는 원안위 재가동 승인일부터 기산(기 정지 원전 소급 적용).<span class="status">접수·계류</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>주요 법안별 입장 및 쟁점</h2>
+    <div class="dual">
+      <div>
+        <span class="tag tag--info">황정아 · 방폐물 3법</span>
+        <h3>발의 취지와 제기된 과제</h3>
+        <p><strong>발의 측(황정아 의원실):</strong> 대전 유성 등 원자력이용시설(2만 9천여 드럼 보관)이 안전관리 비용을 떠안는 구조를 시정하고 원인자 책임과 상생 재원을 마련하려는 취지라고 설명했습니다.</p>
+        <p><strong>지적·보완 과제(에너지데일리·뉴스홈):</strong> 원전 부지가 과세 대상에서 빠져 기존 원전 지역(기장·경주·울진)의 과세 요구와 형평성 논쟁이 생길 수 있으며, '시행 이후 저장분' 기준상 기존 보관량 포함 여부 불명확·연구기관 비용 부담의 국고 이전 문제·고준위 처분장 부재가 과제로 꼽혔습니다.</p>
+      </div>
+      <div>
+        <span class="tag">임미애 · 김위상 · 이주희</span>
+        <h3>지역 환원 vs 규제·가동 기준</h3>
+        <p><strong>임미애(지역자원시설세 직접 지급):</strong> 기존 사업 재원의 주민 체감 한계를 보완하는 취지이나, 에너지데일리는 거주기간·인접성 기준과 기존 안전관리·소방 재원 간 배분 조정이 관건이라고 분석했습니다.</p>
+        <p><strong>김위상(계속운전 10년 기산):</strong> 제안이유에서 현행 일률 기산 시 실제 발전 가능 기간이 6~7년에 그친다고 밝혔습니다. 반면 이주희(원자력안전법)는 계속운전 허가·주기적 안전성평가 기준의 법률 명시를 통해 규제 실효성 강화를 제시했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>주요 통과 건 및 조사 범위 메모</h2>
+    <div class="callout">
+      <span class="callout-title">SMR 국가전략기술 세제지원 본회의 통과 (2026년 12월)</span>
+      <span>안철수 의원(국민의힘)이 2025년 7월 대표발의한 조세특례제한법 개정안의 SMR 국가전략기술 포함 내용이 재정경제기획위원회 대안에 반영돼 본회의를 통과했습니다(12월 7일 보도). 기간 내 신규 발의 집계에서는 분리 표기했습니다.</span>
+    </div>
+    <div class="lumi-card" style="margin-top: 12px; gap: 0; padding-block: 8px;">
+      <details class="lumi-fold">
+        <summary>기간 외 인접 발의 건 (집계 제외) <span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <ul>
+            <li><strong>2026-11-11 · 윤한홍 의원 등 12인(국민의힘):</strong> 원자력안전법 일부개정법률안 (제2222681호, 과방위 심사 중)</li>
+            <li><strong>2026-11-17 · 이주희 의원 등 19인(더불어민주당):</strong> 원자력안전법 일부개정법률안 (제2222872호, 원전 사고 은폐 처벌 대상 확대, 소관위 심사 중)</li>
+          </ul>
+        </div>
+      </details>
+      <details class="lumi-fold">
+        <summary>신규 발의 미확인 분야 및 참고 동향 <span class="chev">▾</span></summary>
+        <div class="fold-body">
+          <p>공개 검색 및 의안 트래커 기준 2026년 11월 18일~12월 18일 사이 <strong>발전소주변지역 지원법</strong>, <strong>전기사업법(전기본·원전 PPA)</strong>, <strong>고준위 방폐물 관리 특별법</strong> 자체의 신규 발의는 확인되지 않았습니다.</p>
+          <p>행정 입법 측면에서는 원자력안전위원회가 11월 30일 '방호·방재 대책법 시행규칙 일부개정령안'을 입법예고했으며(설계·건설 단계 방호체계 적용), 한국원자력환경공단은 12월 15일 연차보고대회에서 2027년 고준위 방폐장 부지선정 착수 계획을 밝혔습니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sources</h2>
+    <ol class="sources">
+      <li><a href="https://www.energydaily.co.kr/news/articleView.html?idxno=206257" target="_blank" rel="noopener noreferrer">에너지데일리 — 방사성폐기물 임시저장에도 지역자원시설세 부과 추진(황정아 3법, 2026-12-16)</a></li>
+      <li><a href="https://www.news-home.co.kr/news/articleView.html?idxno=82420" target="_blank" rel="noopener noreferrer">뉴스홈 — 황정아 '방폐물 안전재원 3법' 취지와 세제 쟁점(2026-12-16)</a></li>
+      <li><a href="http://breaknews.com/1260881" target="_blank" rel="noopener noreferrer">브레이크뉴스 — 황정아 의원 방폐물 드럼당 40만 원 과세 3법 발의(2026-12-16)</a></li>
+      <li><a href="https://www.energydaily.co.kr/news/articleView.html?idxno=206258" target="_blank" rel="noopener noreferrer">에너지데일리 — 임미애 의원 지방세법 개정안(제2224013호) 발의(2026-12-16)</a></li>
+      <li><a href="https://www.sisamagazine.co.kr/article/1000000001573" target="_blank" rel="noopener noreferrer">시사매거진 — 이주희 의원 원자력안전법 개정안(제2223899호, 2026-12-14)</a></li>
+      <li><a href="https://www.sisamagazine.co.kr/article/1000000001566" target="_blank" rel="noopener noreferrer">시사매거진 — 이주희 의원 원자력 진흥법 개정안(제2223901호, 2026-12-13)</a></li>
+      <li><a href="https://www.sisamagazine.co.kr/article/1000000001548" target="_blank" rel="noopener noreferrer">시사매거진 — 이주희 의원 국가재정법 개정안(제2223898호, 2026-12-12)</a></li>
+      <li><a href="https://agoneco.com/politics/bills/50514" target="_blank" rel="noopener noreferrer">열린국회정보/AGONECO — 원자력안전 정보공개법 개정안(제2223879호, 2026-12-10)</a></li>
+      <li><a href="https://repview.app/bill.html?id=PRC_E4C087E763834C849F7055C50378ED" target="_blank" rel="noopener noreferrer">열린국회정보/RepView — 원자력안전위원회 설치법 개정안(제2223854호, 2026-12-10)</a></li>
+      <li><a href="https://www.sisamagazine.co.kr/article/1000000001531" target="_blank" rel="noopener noreferrer">시사매거진 — 이주희 의원 국회법 개정안(제2223853호, 2026-12-11)</a></li>
+      <li><a href="https://www.sisamagazine.co.kr/article/1000000001088" target="_blank" rel="noopener noreferrer">시사매거진 — 한준호 의원 원자력 방재법 등 2개 법률 개정안(제2223197호, 2026-11-25)</a></li>
+      <li><a href="https://agoneco.com/politics/bills/49675" target="_blank" rel="noopener noreferrer">열린국회정보/AGONECO — 김위상 의원 원자력안전법 개정안(제2223011호, 2026-11-19)</a></li>
+      <li><a href="https://www.sentv.co.kr/article/view/sentv202612070082" target="_blank" rel="noopener noreferrer">서울경제TV — 안철수 대표발의 SMR 국가전략기술 포함 조특법 대안 본회의 통과(2026-12-07)</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
