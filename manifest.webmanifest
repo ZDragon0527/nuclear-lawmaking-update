@@ -1,0 +1,33 @@
+{
+  "id": "/nuclear-lawmaking-update/",
+  "name": "국회 원자력·원전 입법 동향 아카이브",
+  "short_name": "원자력 입법동향",
+  "description": "제22대 국회 원자력·원전 관련 신규 발의와 심사 상태 변동을 매월 자동 수집·아카이빙하는 상설 포털",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f7f8",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
