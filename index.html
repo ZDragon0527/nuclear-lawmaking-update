@@ -12,11 +12,10 @@
   color-scheme: light dark;
   --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
   --ff-mono: "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sp-xs: 4px; --sp-s: 8px; --sp-m: 12px; --sp-l: 16px; --sp-xl: 20px; --sp-2xl: 24px;
-  --r-sm: 12px; --r-well: 18px; --r-l: 22px; --r-card: 30px; --r-pill: 9999px;
-  --surface: #faf9f9;
+  --r-sm: 12px; --r-well: 18px; --r-l: 20px; --r-card: 26px; --r-pill: 9999px;
+  --surface: #f7f7f8;
   --surface-bright: #ffffff;
-  --surface-dim: #f2f0f0;
+  --surface-dim: #efefef;
   --on-surface: #111111;
   --on-surface-variant: rgba(0, 0, 0, 0.58);
   --on-surface-low: rgba(0, 0, 0, 0.08);
@@ -28,14 +27,14 @@
   --positive-bg: #eaf6ef;
   --data-1: #111111;
   --data-3: #3186ff;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --surface: #0f0f10;
-    --surface-bright: #1c1d20;
-    --surface-dim: #16171a;
+    --surface: #0e0f11;
+    --surface-bright: #1a1b1f;
+    --surface-dim: #141518;
     --on-surface: #eceef1;
     --on-surface-variant: rgba(255,255,255,0.64);
     --on-surface-low: rgba(255,255,255,0.10);
@@ -51,9 +50,9 @@
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --surface: #0f0f10;
-  --surface-bright: #1c1d20;
-  --surface-dim: #16171a;
+  --surface: #0e0f11;
+  --surface-bright: #1a1b1f;
+  --surface-dim: #141518;
   --on-surface: #eceef1;
   --on-surface-variant: rgba(255,255,255,0.64);
   --on-surface-low: rgba(255,255,255,0.10);
@@ -73,161 +72,177 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--on-surface);
-  font: 400 15.5px/24px var(--ff-sans);
+  font: 400 15px/23px var(--ff-sans);
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
 }
 
+/* =========================================================
+   모바일 기본 (세로형 집중 레이아웃)
+   ========================================================= */
 main.lumi-root {
-  --page-px: 16px;
   width: 100%;
-  max-width: 920px;
+  max-width: 580px;
   margin-inline: auto;
-  padding: 36px var(--page-px) 72px;
+  padding: 20px 16px 72px;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-}
-@media (min-width: 640px) {
-  main.lumi-root { --page-px: 28px; padding: 48px var(--page-px) 84px; }
+  gap: 22px;
 }
 
 header.portal-header {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .header-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 h1 {
-  font-size: clamp(24px, 4vw, 31px);
-  line-height: 1.25;
-  font-weight: 420;
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 460;
   margin: 0;
   letter-spacing: -0.02em;
 }
 h2 {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 450;
-  margin: 0 0 12px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+  margin: 0;
   letter-spacing: -0.01em;
 }
 h3 {
-  font-size: 16px;
-  line-height: 23px;
+  font-size: 15.5px;
+  line-height: 22px;
   font-weight: 560;
   margin: 0;
 }
 .intro {
-  font-size: 15px;
-  line-height: 23px;
+  font-size: 14px;
+  line-height: 21px;
   color: var(--on-surface-variant);
   margin: 0;
 }
 .sync-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  font-size: 13px;
+  gap: 6px 12px;
+  font-size: 12.5px;
   color: var(--on-surface-variant);
 }
 
 .icon-btn {
-  flex-shrink: 0;
   border: 1px solid var(--stroke);
   background: var(--surface-bright);
   color: var(--on-surface);
   border-radius: var(--r-pill);
-  padding: 7px 13px;
-  font: 500 13px/1 var(--ff-sans);
+  padding: 7px 12px;
+  font: 500 12.5px/1 var(--ff-sans);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  gap: 5px;
+  white-space: nowrap;
 }
 .icon-btn:hover { background: var(--surface-dim); }
 
+/* 모바일 상단 가로 스크롤 내비게이션 */
 nav.portal-nav {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
-  align-items: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
 }
+nav.portal-nav::-webkit-scrollbar { display: none; }
 nav.portal-nav a {
+  flex-shrink: 0;
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 18px;
   font-weight: 540;
-  padding: 7px 15px;
+  padding: 7px 14px;
   border-radius: var(--r-pill);
   background: var(--surface-bright);
   border: 1px solid var(--stroke);
   color: var(--on-surface);
-  transition: background 0.15s ease, color 0.15s ease;
 }
-nav.portal-nav a:hover { background: var(--surface-dim); }
 nav.portal-nav a.active {
   background: var(--on-surface);
   color: var(--surface-bright);
   border-color: var(--on-surface);
 }
 
-/* KPI Strip */
+/* KPI Strip: 모바일 2x2 */
 .facts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-}
-@media (max-width: 640px) {
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .fact {
   background: var(--surface-bright);
   border: 1px solid var(--on-surface-low);
   border-radius: var(--r-l);
-  padding: 15px 18px;
+  padding: 14px 16px;
   box-shadow: var(--shadow-sm);
 }
 .fact b {
   display: block;
-  font-size: 24px;
-  line-height: 30px;
-  font-weight: 420;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 450;
   font-variant-numeric: tabular-nums;
   margin-bottom: 2px;
 }
 .fact span {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 12.5px;
+  line-height: 17px;
   color: var(--on-surface-variant);
 }
 
-/* Cards */
+/* 메인 상단 그리드: 모바일은 세로 1열 */
+.overview-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
 .lumi-card {
   background: var(--surface-bright);
   border: 1px solid var(--on-surface-low);
   border-radius: var(--r-card);
-  padding: 24px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
   box-shadow: var(--shadow-sm);
-}
-@media (max-width: 520px) {
-  .lumi-card { border-radius: 22px; padding: 18px 16px; }
 }
 
 .tag {
   display: inline-flex;
   align-items: center;
-  font-size: 12.5px;
-  line-height: 17px;
+  font-size: 12px;
+  line-height: 16px;
   font-weight: 560;
   padding: 3px 10px;
   border-radius: var(--r-pill);
@@ -242,9 +257,9 @@ nav.portal-nav a.active {
 .callout {
   background: var(--accent-bg);
   border-radius: var(--r-well);
-  padding: 15px 18px;
-  font-size: 14px;
-  line-height: 21px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 20px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -260,72 +275,68 @@ nav.portal-nav a.active {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 560;
-  padding: 9px 16px;
+  padding: 9px 15px;
   border-radius: var(--r-pill);
   cursor: pointer;
   border: 1px solid transparent;
   transition: opacity 0.15s ease, background 0.15s ease;
 }
-.btn--primary {
-  background: var(--on-surface);
-  color: var(--surface-bright);
-}
+.btn--primary { background: var(--on-surface); color: var(--surface-bright); }
 .btn--primary:hover { opacity: 0.88; }
-.btn--secondary {
-  background: var(--surface-dim);
-  color: var(--on-surface);
-  border-color: var(--stroke);
-}
+.btn--secondary { background: var(--surface-dim); color: var(--on-surface); border-color: var(--stroke); }
 .btn--secondary:hover { background: var(--on-surface-low); }
 
-/* Archive List */
-.section-head {
+/* 아카이브 리스트 */
+.archive-controls {
   display: flex;
-  justify-content: space-between;
+  gap: 8px;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
+  width: 100%;
+  margin-bottom: 10px;
 }
-.section-head h2 { margin: 0; }
-
+.archive-controls input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  font: 400 13.5px/18px var(--ff-sans);
+  padding: 8px 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--stroke);
+  background: var(--surface-bright);
+  color: var(--on-surface);
+}
 .archive-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .archive-item {
   background: var(--surface-bright);
   border: 1px solid var(--on-surface-low);
   border-radius: var(--r-l);
-  padding: 18px 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: border-color 0.15s ease;
+  box-shadow: var(--shadow-sm);
 }
-.archive-item:hover { border-color: var(--stroke); }
 .archive-item-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .archive-item-title {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 6px;
 }
-.archive-item-title a {
-  color: inherit;
-  text-decoration: none;
-}
+.archive-item-title a { color: inherit; text-decoration: none; }
 .archive-item-title a:hover { text-decoration: underline; }
 .archive-facts {
   display: flex;
@@ -333,41 +344,42 @@ nav.portal-nav a.active {
   gap: 6px;
 }
 .mini-chip {
-  font-size: 12.5px;
+  font-size: 12px;
   padding: 2px 9px;
   border-radius: var(--r-pill);
   background: var(--surface-dim);
   color: var(--on-surface-variant);
 }
 .mini-chip strong { color: var(--on-surface); font-weight: 560; }
-.meta { font-size: 13px; line-height: 19px; color: var(--on-surface-variant); margin: 0; }
+.meta { font-size: 12.5px; line-height: 18px; color: var(--on-surface-variant); margin: 0; }
 code {
   font-family: var(--ff-mono);
-  font-size: 12px;
+  font-size: 11.5px;
   background: var(--surface-dim);
   padding: 2px 6px;
   border-radius: 6px;
 }
 
-/* Bars */
-.bars { display: flex; flex-direction: column; gap: 11px; }
+/* 분야별 분포 막대 */
+.bars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
 .bar-item { display: flex; flex-direction: column; gap: 5px; }
-.bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13.5px; line-height: 20px; }
+.bar-head { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; line-height: 19px; }
 .bar-track { width: 100%; height: 8px; border-radius: var(--r-pill); background: var(--surface-dim); overflow: hidden; }
 .bar-fill { height: 100%; border-radius: var(--r-pill); background: var(--data-1); }
 .bar-fill--accent { background: var(--data-3); }
 
-/* Filters & Table */
+/* 필터 바: 모바일 세로/2열 스택 */
 .filter-bar {
   display: grid;
-  grid-template-columns: 1fr auto auto auto;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-bottom: 12px;
 }
-@media (max-width: 720px) {
-  .filter-bar { grid-template-columns: 1fr 1fr; }
-  .filter-bar input[type="search"] { grid-column: 1 / -1; }
-}
+.filter-bar input[type="search"] { grid-column: 1 / -1; }
 .filter-bar input,
 .filter-bar select {
   font: 400 13.5px/20px var(--ff-sans);
@@ -384,76 +396,210 @@ code {
   outline-offset: 1px;
 }
 
-.table-wrap {
+/* 모바일용 세로 법안 카드 (기본 표시) */
+.desktop-table-wrap { display: none; }
+.mobile-bill-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.bill-card {
   background: var(--surface-bright);
   border: 1px solid var(--on-surface-low);
   border-radius: var(--r-l);
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
 }
-table {
-  border-collapse: collapse;
-  width: 100%;
+.bill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bill-card-title {
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 600;
+}
+.bill-card-meta {
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--on-surface-variant);
+}
+.bill-card-summary {
   font-size: 13.5px;
   line-height: 20px;
-  min-width: 680px;
-}
-th, td {
-  text-align: left;
-  padding: 12px 14px;
-  vertical-align: top;
-}
-th {
-  font-size: 12.5px;
-  font-weight: 560;
-  color: var(--on-surface-variant);
-  border-bottom: 1px solid var(--stroke);
-  white-space: nowrap;
+  color: var(--on-surface);
   background: var(--surface-dim);
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
 }
-td { border-top: 1px solid var(--on-surface-low); }
-tbody tr:first-child td { border-top: 0; }
-tbody tr:hover td { background: var(--surface-dim); }
-.bill-name { font-weight: 560; }
-.sub {
-  display: block;
+.bill-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
   font-size: 12.5px;
-  font-weight: 400;
   color: var(--on-surface-variant);
-  margin-top: 2px;
-}
-.summary-text {
-  font-size: 13px;
-  line-height: 19px;
-  color: var(--on-surface-variant);
-  max-width: 340px;
 }
 .src-link {
   color: var(--accent-text);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 560;
   white-space: nowrap;
 }
 .src-link:hover { text-decoration: underline; }
 
 .empty-state {
   text-align: center;
-  padding: 32px 16px;
+  padding: 28px 16px;
   color: var(--on-surface-variant);
-  font-size: 14px;
+  font-size: 13.5px;
 }
 
 footer.portal-footer {
   border-top: 1px solid var(--on-surface-low);
-  padding-top: 20px;
+  padding-top: 18px;
   display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 13px;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
   color: var(--on-surface-variant);
 }
 footer.portal-footer a { color: inherit; }
+
+/* =========================================================
+   태블릿 이상 (>= 768px): 테이블 뷰 활성화
+   ========================================================= */
+@media (min-width: 768px) {
+  main.lumi-root {
+    max-width: 960px;
+    padding: 32px 28px 72px;
+    gap: 26px;
+  }
+  h1 { font-size: 27px; }
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .fact b { font-size: 25px; line-height: 31px; }
+  .lumi-card { padding: 22px 24px; }
+  .bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+  .filter-bar { grid-template-columns: 1fr auto auto auto; }
+  .filter-bar input[type="search"] { grid-column: auto; }
+
+  .mobile-bill-cards { display: none; }
+  .desktop-table-wrap {
+    display: block;
+    background: var(--surface-bright);
+    border: 1px solid var(--on-surface-low);
+    border-radius: var(--r-l);
+    overflow-x: auto;
+    box-shadow: var(--shadow-sm);
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13.5px;
+    line-height: 20px;
+  }
+  th, td {
+    text-align: left;
+    padding: 13px 16px;
+    vertical-align: top;
+  }
+  th {
+    font-size: 12.5px;
+    font-weight: 580;
+    color: var(--on-surface-variant);
+    border-bottom: 1px solid var(--stroke);
+    white-space: nowrap;
+    background: var(--surface-dim);
+  }
+  td { border-top: 1px solid var(--on-surface-low); }
+  tbody tr:first-child td { border-top: 0; }
+  tbody tr:hover td { background: var(--surface-dim); }
+  .bill-name { font-weight: 600; }
+  .sub {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--on-surface-variant);
+    margin-top: 2px;
+  }
+  .summary-text {
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--on-surface-variant);
+  }
+  footer.portal-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* =========================================================
+   데스크톱 와이드 (>= 1120px): 넓은 가로형 대시보드 레이아웃
+   ========================================================= */
+@media (min-width: 1120px) {
+  main.lumi-root {
+    max-width: 1420px;
+    padding: 36px 40px 80px;
+    gap: 28px;
+  }
+  header.portal-header {
+    gap: 10px;
+  }
+  .header-top {
+    align-items: center;
+  }
+  h1 { font-size: 30px; }
+  .header-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .facts {
+    gap: 16px;
+  }
+  .fact {
+    padding: 18px 22px;
+  }
+  .fact b {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  /* 데스크톱 2컬럼 상단: 좌측 최신 동향(1.25fr) + 우측 월별 아카이브(1fr) */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .archive-list {
+    max-height: 440px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .archive-item-title {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+  /* 분야별 분포 3컬럼 가로 배치 */
+  .bars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 28px;
+  }
+  /* 와이드 테이블 열 폭 최적화 */
+  table { font-size: 14px; line-height: 21px; }
+  .col-summary { width: 34%; }
+}
 </style>
 </head>
 <body>
@@ -464,21 +610,24 @@ footer.portal-footer a { color: inherit; }
       <div>
         <h1>국회 원자력·원전 입법 동향 아카이브</h1>
       </div>
-      <button id="themeToggle" class="icon-btn" type="button" aria-label="테마 전환">
-        <span id="themeIcon">◐</span><span id="themeLabel">테마</span>
-      </button>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="테마 전환">
+          <span id="themeIcon">◐</span><span id="themeLabel">테마</span>
+        </button>
+      </div>
     </div>
-    <p class="intro">제22대 국회 원자력·원전 관련 신규 발의와 심사 상태 변동을 매월 자동 수집·아카이빙하는 상설 포털입니다.</p>
-    <div class="sync-meta" id="syncMeta">
-      <span>데이터 불러오는 중...</span>
+    <p class="intro">제22대 국회 원자력·원전 관련 신규 발의와 심사 상태 변동을 매월 28일 자동 수집·아카이빙하는 상설 포털입니다.</p>
+    <div class="header-nav-row">
+      <div class="sync-meta" id="syncMeta">
+        <span>데이터 불러오는 중...</span>
+      </div>
+      <nav class="portal-nav" aria-label="섹션 이동">
+        <a class="active" href="#latest">최신 동향</a>
+        <a href="#archive">리포트 아카이브</a>
+        <a href="#tracking">누적 입법 추적 DB</a>
+      </nav>
     </div>
   </header>
-
-  <nav class="portal-nav" aria-label="섹션 이동">
-    <a class="active" href="#latest">최신 동향</a>
-    <a href="#archive">리포트 아카이브</a>
-    <a href="#tracking">누적 입법 추적 DB</a>
-  </nav>
 
   <section aria-label="핵심 지표">
     <div class="facts" id="kpiStrip">
@@ -489,39 +638,41 @@ footer.portal-footer a { color: inherit; }
     </div>
   </section>
 
-  <section id="latest">
-    <div class="section-head">
-      <h2>최신 동향 리포트</h2>
-      <span class="tag tag--info" id="latestBadge">최신호</span>
-    </div>
-    <div class="lumi-card" id="latestCard">
-      <div class="empty-state">최신 리포트를 불러오는 중입니다...</div>
-    </div>
-  </section>
-
-  <section id="archive">
-    <div class="section-head">
-      <h2>월별·회차별 리포트 아카이브</h2>
-      <div class="btn-row">
-        <input id="archiveSearch" type="search" placeholder="리포트 제목·기간 검색" style="font:400 13px/18px var(--ff-sans);padding:7px 12px;border-radius:9999px;border:1px solid var(--stroke);background:var(--surface-bright);color:var(--on-surface);">
-        <a id="driveFolderLink" class="btn btn--secondary" href="#" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:13px;">Drive 폴더 ↗</a>
+  <div class="overview-grid">
+    <section id="latest">
+      <div class="section-head">
+        <h2>최신 동향 리포트</h2>
+        <span class="tag tag--info" id="latestBadge">최신호</span>
       </div>
-    </div>
-    <div class="archive-list" id="archiveList">
-      <div class="empty-state">아카이브 목록을 불러오는 중입니다...</div>
-    </div>
-  </section>
+      <div class="lumi-card" id="latestCard">
+        <div class="empty-state">최신 리포트를 불러오는 중입니다...</div>
+      </div>
+    </section>
+
+    <section id="archive">
+      <div class="section-head">
+        <h2>월별·회차별 리포트 아카이브</h2>
+        <a id="driveFolderLink" class="btn btn--secondary" href="#" target="_blank" rel="noopener noreferrer" style="padding:6px 12px;font-size:12.5px;">Drive 폴더 ↗</a>
+      </div>
+      <div class="archive-controls">
+        <input id="archiveSearch" type="search" placeholder="리포트 제목·기간 검색...">
+      </div>
+      <div class="archive-list" id="archiveList">
+        <div class="empty-state">아카이브 목록을 불러오는 중입니다...</div>
+      </div>
+    </section>
+  </div>
 
   <section id="tracking">
     <div class="section-head">
       <h2>누적 입법 추적 DB <span id="billCountBadge" class="tag" style="margin-left:6px;vertical-align:middle;">0건</span></h2>
-      <a id="sheetLink" class="btn btn--secondary" href="#" target="_blank" rel="noopener noreferrer" style="padding:7px 13px;font-size:13px;">Google Sheets 원본 ↗</a>
+      <a id="sheetLink" class="btn btn--secondary" href="#" target="_blank" rel="noopener noreferrer" style="padding:6px 12px;font-size:12.5px;">Google Sheets 원본 ↗</a>
     </div>
 
-    <div class="lumi-card" style="margin-bottom: 14px;" id="topicChartCard">
+    <div class="lumi-card" style="margin-bottom: 14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
         <span class="tag tag--info">분야별 누적 분포</span>
-        <span class="meta" id="chartCaption">입법 추적 DB 기준 자동 집계</span>
+        <span class="meta">입법 추적 DB 기준 자동 집계</span>
       </div>
       <div class="bars" id="topicBars"></div>
     </div>
@@ -533,14 +684,15 @@ footer.portal-footer a { color: inherit; }
       <select id="statusFilter"><option value="">전체 상태</option></select>
     </div>
 
-    <div class="table-wrap">
+    <!-- 데스크톱·태블릿 와이드 테이블 -->
+    <div class="desktop-table-wrap">
       <table>
         <thead>
           <tr>
             <th>수록월 / 구분</th>
             <th>법안명 (의안번호)</th>
             <th>대표발의 · 분야</th>
-            <th>핵심 내용</th>
+            <th class="col-summary">핵심 내용</th>
             <th>최신 상태 (변동일)</th>
             <th>원문</th>
           </tr>
@@ -549,6 +701,11 @@ footer.portal-footer a { color: inherit; }
           <tr><td colspan="6" class="empty-state">법안 데이터를 불러오는 중입니다...</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <!-- 모바일 세로형 법안 카드 -->
+    <div class="mobile-bill-cards" id="billsCards">
+      <div class="empty-state">법안 데이터를 불러오는 중입니다...</div>
     </div>
   </section>
 
@@ -611,11 +768,10 @@ footer.portal-footer a { color: inherit; }
     document.getElementById("syncMeta").innerHTML = `
       <span>최신 리포트: <strong>${esc(latest ? latest.period : "-")}</strong></span>
       <span>누적 리포트: <strong>${manifest.reportCount}건</strong></span>
-      <span>누적 추적 법안: <strong>${manifest.billCount}건</strong></span>
+      <span>추적 법안: <strong>${manifest.billCount}건</strong></span>
       <span>최종 동기화: ${esc(manifest.updatedAt)}</span>
     `;
 
-    // KPI Strip: 최신 리포트 facts 우선, 없으면 기본 통계
     const kpiStrip = document.getElementById("kpiStrip");
     if (latest && latest.facts && latest.facts.length > 0) {
       kpiStrip.innerHTML = latest.facts
@@ -645,7 +801,7 @@ footer.portal-footer a { color: inherit; }
 
     latestCard.innerHTML = `
       <div>
-        <h3 style="font-size:19px;line-height:27px;margin-bottom:6px;">${esc(latest.title)}</h3>
+        <h3 style="font-size:18.5px;line-height:26px;margin-bottom:6px;">${esc(latest.title)}</h3>
         <p class="intro">${esc(latest.intro)}</p>
       </div>
       ${calloutHtml}
@@ -671,10 +827,11 @@ footer.portal-footer a { color: inherit; }
     }
 
     list.innerHTML = filtered
-      .map((r, idx) => {
+      .map((r) => {
         const isLatest = r.id === allReports[0]?.id;
         const viewerUrl = `viewer.html?file=${encodeURIComponent(r.filename)}`;
         const chips = (r.facts || [])
+          .slice(0, 3)
           .map((f) => `<span class="mini-chip">${esc(f.label)} <strong>${esc(f.value)}</strong></span>`)
           .join("");
         return `
@@ -685,13 +842,13 @@ footer.portal-footer a { color: inherit; }
                 <h3><a href="${viewerUrl}">${esc(r.title)}</a></h3>
               </div>
               <div class="btn-row">
-                <a class="btn btn--primary" style="padding:6px 13px;font-size:12.5px;" href="${viewerUrl}">전문 보기</a>
-                <a class="btn btn--secondary" style="padding:6px 12px;font-size:12.5px;" href="${esc(r.path)}" target="_blank" rel="noopener noreferrer">원본 ↗</a>
+                <a class="btn btn--primary" style="padding:5px 12px;font-size:12px;" href="${viewerUrl}">전문 보기</a>
+                <a class="btn btn--secondary" style="padding:5px 11px;font-size:12px;" href="${esc(r.path)}" target="_blank" rel="noopener noreferrer">원본 ↗</a>
               </div>
             </div>
             ${r.intro ? `<p class="meta">${esc(r.intro)}</p>` : ""}
             ${chips ? `<div class="archive-facts">${chips}</div>` : ""}
-            <p class="meta">파일: <code>${esc(r.filename)}</code> · 기준: ${esc(r.period)}</p>
+            <p class="meta"><code>${esc(r.filename)}</code> · 기준: ${esc(r.period)}</p>
           </article>
         `;
       })
@@ -750,7 +907,7 @@ footer.portal-footer a { color: inherit; }
     return "tag";
   }
 
-  function renderBillsTable() {
+  function renderBills() {
     const q = document.getElementById("billSearch").value.trim().toLowerCase();
     const month = document.getElementById("monthFilter").value;
     const topic = document.getElementById("topicFilter").value;
@@ -773,8 +930,11 @@ footer.portal-footer a { color: inherit; }
         : `${filtered.length} / ${allBills.length}건`;
 
     const tbody = document.getElementById("billsTbody");
+    const cards = document.getElementById("billsCards");
+
     if (filtered.length === 0) {
       tbody.innerHTML = `<tr><td colspan="6" class="empty-state">조건에 해당하는 법안이 없습니다.</td></tr>`;
+      cards.innerHTML = `<div class="empty-state">조건에 해당하는 법안이 없습니다.</div>`;
       return;
     }
 
@@ -797,13 +957,37 @@ footer.portal-footer a { color: inherit; }
               ${esc(b.proposer)}
               <span class="sub">${esc(b.topic)}</span>
             </td>
-            <td><div class="summary-text">${esc(b.summary)}</div></td>
+            <td class="col-summary"><div class="summary-text">${esc(b.summary)}</div></td>
             <td>
               <span class="${statusTagClass(b.latestStatus)}">${esc(b.latestStatus)}</span>
               <span class="sub">${esc(b.statusUpdated)}</span>
             </td>
             <td>${srcHtml}</td>
           </tr>
+        `;
+      })
+      .join("");
+
+    cards.innerHTML = filtered
+      .map((b) => {
+        const srcHtml = b.sourceUrl
+          ? `<a class="src-link" href="${esc(b.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(b.sourceLabel || "원문 보기")} ↗</a>`
+          : `<span>${esc(b.sourceLabel || "-")}</span>`;
+        return `
+          <article class="bill-card">
+            <div class="bill-card-top">
+              <span class="meta"><strong>${esc(b.month)}</strong> · ${esc(b.type)}</span>
+              <span class="${statusTagClass(b.latestStatus)}">${esc(b.latestStatus)}</span>
+            </div>
+            <div class="bill-card-title">${esc(b.billName)}</div>
+            <div class="bill-card-meta">${esc(b.billNo)} · ${esc(b.proposedDate)} · ${esc(b.proposer)}</div>
+            <div class="bill-card-meta">분야: ${esc(b.topic)}</div>
+            ${b.summary ? `<div class="bill-card-summary">${esc(b.summary)}</div>` : ""}
+            <div class="bill-card-foot">
+              <span>상태 변동: ${esc(b.statusUpdated || "-")}</span>
+              ${srcHtml}
+            </div>
+          </article>
         `;
       })
       .join("");
@@ -825,12 +1009,12 @@ footer.portal-footer a { color: inherit; }
       renderArchive();
       renderTopicBars(allBills);
       populateBillFilters(allBills);
-      renderBillsTable();
+      renderBills();
 
       document.getElementById("archiveSearch").addEventListener("input", (e) => renderArchive(e.target.value));
       ["billSearch", "monthFilter", "topicFilter", "statusFilter"].forEach((id) => {
-        document.getElementById(id).addEventListener("input", renderBillsTable);
-        document.getElementById(id).addEventListener("change", renderBillsTable);
+        document.getElementById(id).addEventListener("input", renderBills);
+        document.getElementById(id).addEventListener("change", renderBills);
       });
     } catch (err) {
       document.getElementById("latestCard").innerHTML =

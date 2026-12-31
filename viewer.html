@@ -11,45 +11,62 @@
 :root {
   color-scheme: light dark;
   --ff-sans: "Google Sans Flex", "Google Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --bg: #f7f7f8;
   --bar-bg: #ffffff;
   --bar-fg: #111111;
+  --bar-muted: rgba(0, 0, 0, 0.56);
   --bar-border: rgba(0, 0, 0, 0.12);
-  --ctrl-bg: #f2f0f0;
+  --ctrl-bg: #efefef;
+  --active-bg: #eef4ff;
+  --active-fg: #1957b8;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --bg: #0e0f11;
     --bar-bg: #16171a;
     --bar-fg: #eceef1;
+    --bar-muted: rgba(255, 255, 255, 0.62);
     --bar-border: rgba(255, 255, 255, 0.14);
     --ctrl-bg: #24262b;
+    --active-bg: #182334;
+    --active-fg: #9dd2ff;
   }
 }
 [data-theme="dark"] {
+  --bg: #0e0f11;
   --bar-bg: #16171a;
   --bar-fg: #eceef1;
+  --bar-muted: rgba(255, 255, 255, 0.62);
   --bar-border: rgba(255, 255, 255, 0.14);
   --ctrl-bg: #24262b;
+  --active-bg: #182334;
+  --active-fg: #9dd2ff;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html, body { height: 100%; margin: 0; font-family: var(--ff-sans); background: var(--bar-bg); color: var(--bar-fg); }
-body { display: flex; flex-direction: column; }
+html, body { height: 100%; margin: 0; font-family: var(--ff-sans); background: var(--bg); color: var(--bar-fg); }
 
+/* 모바일 기본: 세로 전체 화면 + 상단 콤팩트 바 */
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px 16px;
+  gap: 8px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--bar-border);
   background: var(--bar-bg);
-  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
   min-width: 0;
+  flex: 1;
 }
 .pill-btn {
   display: inline-flex;
@@ -60,26 +77,96 @@ body { display: flex; flex-direction: column; }
   background: var(--ctrl-bg);
   border: 1px solid var(--bar-border);
   border-radius: 9999px;
-  padding: 6px 13px;
-  font-size: 13px;
-  font-weight: 550;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 560;
   white-space: nowrap;
 }
 .pill-btn:hover { opacity: 0.85; }
 select#reportSelect {
-  font: 500 13.5px/20px var(--ff-sans);
-  padding: 6px 12px;
+  font: 500 13px/20px var(--ff-sans);
+  padding: 6px 10px;
   border-radius: 10px;
   border: 1px solid var(--bar-border);
   background: var(--ctrl-bg);
   color: var(--bar-fg);
-  max-width: min(460px, 75vw);
+  min-width: 0;
+  flex: 1;
+}
+
+.viewer-shell {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+aside.sidebar {
+  display: none;
 }
 iframe#reportFrame {
   flex: 1;
   width: 100%;
+  height: 100%;
   border: 0;
   background: transparent;
+}
+
+/* 데스크톱 (>= 1024px): 좌측 아카이브 사이드바 + 우측 와이드 리포트 */
+@media (min-width: 1024px) {
+  .topbar {
+    padding: 12px 24px;
+  }
+  select#reportSelect {
+    display: none;
+  }
+  aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    width: 310px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--bar-border);
+    background: var(--bar-bg);
+    overflow-y: auto;
+    padding: 16px;
+    gap: 10px;
+  }
+  .sidebar-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--bar-muted);
+    letter-spacing: 0.02em;
+    padding: 0 4px 4px;
+  }
+  .side-item {
+    text-align: left;
+    width: 100%;
+    border: 1px solid var(--bar-border);
+    background: transparent;
+    color: var(--bar-fg);
+    border-radius: 14px;
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-family: inherit;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .side-item:hover { background: var(--ctrl-bg); }
+  .side-item.active {
+    background: var(--active-bg);
+    border-color: var(--active-fg);
+  }
+  .side-period {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--active-fg);
+  }
+  .side-title {
+    font-size: 13.5px;
+    line-height: 19px;
+    font-weight: 560;
+    word-break: keep-all;
+  }
 }
 </style>
 </head>
@@ -89,9 +176,15 @@ iframe#reportFrame {
       <a class="pill-btn" href="index.html">← 아카이브 포털</a>
       <select id="reportSelect" aria-label="리포트 선택"></select>
     </div>
-    <a id="rawLink" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer">원본 HTML 새 탭 ↗</a>
+    <a id="rawLink" class="pill-btn" href="#" target="_blank" rel="noopener noreferrer">원본 HTML ↗</a>
   </header>
-  <iframe id="reportFrame" title="국회 원자력 입법 동향 리포트"></iframe>
+  <div class="viewer-shell">
+    <aside class="sidebar" aria-label="리포트 목록">
+      <div class="sidebar-title">월별·회차별 리포트 목록</div>
+      <div id="sidebarList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </aside>
+    <iframe id="reportFrame" title="국회 원자력 입법 동향 리포트"></iframe>
+  </div>
 
 <script>
 (function () {
@@ -101,37 +194,50 @@ iframe#reportFrame {
   }
 
   const params = new URLSearchParams(window.location.search);
-  let targetFile = params.get("file") || "";
+  const targetFile = params.get("file") || "";
   const select = document.getElementById("reportSelect");
+  const sidebarList = document.getElementById("sidebarList");
   const frame = document.getElementById("reportFrame");
   const rawLink = document.getElementById("rawLink");
+
+  let reports = [];
 
   function loadReport(report) {
     if (!report) return;
     frame.src = report.path;
     rawLink.href = report.path;
+    select.value = report.filename;
     document.title = `${report.title} · 입법 동향 아카이브`;
     const url = new URL(window.location.href);
     url.searchParams.set("file", report.filename);
     window.history.replaceState({}, "", url);
+
+    Array.from(sidebarList.children).forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.file === report.filename);
+    });
   }
 
   fetch("data/manifest.json", { cache: "no-cache" })
     .then((r) => r.json())
     .then((manifest) => {
-      const reports = manifest.reports || [];
+      reports = manifest.reports || [];
       reports.forEach((r) => {
         const opt = document.createElement("option");
         opt.value = r.filename;
         opt.textContent = `[${r.period}] ${r.title}`;
         select.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "side-item";
+        btn.dataset.file = r.filename;
+        btn.innerHTML = `<span class="side-period">${r.period}</span><span class="side-title">${r.title}</span>`;
+        btn.addEventListener("click", () => loadReport(r));
+        sidebarList.appendChild(btn);
       });
 
       const initial = reports.find((r) => r.filename === targetFile) || reports[0];
-      if (initial) {
-        select.value = initial.filename;
-        loadReport(initial);
-      }
+      if (initial) loadReport(initial);
 
       select.addEventListener("change", () => {
         const found = reports.find((r) => r.filename === select.value);
